@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payal Rani | Speech-Language Pathologist</title>
     <meta name="description"
-        content="Portfolio of Payal Rani, a dedicated Speech-Language Pathologist based in Bengaluru.">
+        content="Payal Rani, Speech-Language Pathologist in Bengaluru: speech, swallowing and hearing therapy for adults and children.">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,20 +15,27 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
+    <!-- Marks JS as available before first paint, so interactive.css can
+         collapse panels without a flash of the no-JS layout. -->
+    <script>document.documentElement.classList.add('js');</script>
+
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="interactive.css">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="header">
         <div class="container header-container">
             <a href="#" class="logo">Payal Rani<span>.</span></a>
             <nav class="nav">
                 <ul class="nav-list">
                     <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#care" class="nav-link">Care</a></li>
                     <li><a href="#experience" class="nav-link">Experience</a></li>
                     <li><a href="#education" class="nav-link">Education</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -48,14 +55,17 @@
                     <span class="hero-subtitle">Speech-Language Pathologist</span>
                     <h1 class="hero-title">Helping others find their <span class="highlight">voice</span>.</h1>
                     <p class="hero-description">
-                        Dedicated to improving communication and quality of life through expert speech and hearing
-                        therapy.
-                        Specializing in pediatric speech delays, autism spectrum disorder, and adult rehabilitation.
+                        Speech, swallowing and hearing therapy for adults and children. From pediatric speech
+                        delays and autism spectrum disorder to adult swallowing and hearing rehabilitation.
                     </p>
                     <div class="hero-buttons">
                         <a href="#contact" class="btn btn-primary">Get in Touch</a>
                         <a href="#experience" class="btn btn-outline">View Experience</a>
                     </div>
+                    <a href="#experience" class="hero-current">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Currently at <strong>Listening Ears</strong>, Bengaluru</span>
+                    </a>
                 </div>
                 <div class="hero-visual fade-in-up delay-200">
                     <div class="blob-shape"></div>
@@ -84,25 +94,103 @@
                             Bengaluru.
                             With a Bachelor of Audiology and Speech-Language Pathology (BASLP) degree from Dr. S.R.
                             Chandrashekhar Institute of Speech and Hearing and
-                            hands-on experience at renowned foundations like Akshadhaa and Spastic Society of Karnataka,
-                            I
-                            am dedicated to helping individuals overcome communication challenges.
+                            clinical experience at Akshadhaa Foundation, HEJJE and Listening Ears, I am dedicated to
+                            helping individuals overcome communication, swallowing and hearing challenges.
                         </p>
                         <p class="about-text">
-                            My approach combines clinical expertise with compassionate care. I specialize in creating
-                            Individualized Education Plans (IEPs) for children with Autism Spectrum Disorder, speech
-                            delays, and behavioral issues. I believe in empowering parents through counseling and home
-                            programs to ensure holistic development for every child.
+                            My approach combines clinical expertise with compassionate care. With children, I work on
+                            speech therapy, Oral Placement Therapy and Individualized Education Plans (IEPs) for
+                            Autism Spectrum Disorder, speech delays, and behavioral issues, and I involve parents
+                            through counseling and home programs. With adults, I work on swallowing, speech and
+                            hearing therapy.
                         </p>
                         <div class="about-stats">
                             <div class="stat-item">
-                                <span class="stat-number">5+</span>
-                                <span class="stat-label">Years Education</span>
+                                <span class="stat-number" data-count="3" data-suffix="+">3+</span>
+                                <span class="stat-label">Years of Clinical Practice</span>
                             </div>
                             <div class="stat-item">
-                                <span class="stat-number">100+</span>
+                                <span class="stat-number" data-count="6" data-suffix="">6</span>
+                                <span class="stat-label">Clinical Settings</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="100" data-suffix="+">100+</span>
                                 <span class="stat-label">Lives Touched</span>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Areas of Care Section -->
+        <section id="care" class="section care">
+            <div class="container">
+                <h2 class="section-title fade-in">Areas of Care</h2>
+                <p class="section-lead fade-in-up">Therapy for adults and children, across speech, swallowing and
+                    hearing.</p>
+
+                <div class="care-tabs fade-in-up" role="tablist" aria-label="Who the therapy is for">
+                    <button type="button" class="care-tab" role="tab" id="care-tab-adults"
+                        aria-controls="care-panel-adults" aria-selected="true">
+                        <i class="fas fa-user" aria-hidden="true"></i> Adults
+                    </button>
+                    <button type="button" class="care-tab" role="tab" id="care-tab-children"
+                        aria-controls="care-panel-children" aria-selected="false">
+                        <i class="fas fa-child" aria-hidden="true"></i> Children
+                    </button>
+                </div>
+
+                <div class="care-panel" role="tabpanel" id="care-panel-adults" aria-labelledby="care-tab-adults"
+                    tabindex="0">
+                    <h3 class="care-panel-title">For adults</h3>
+                    <div class="care-grid">
+                        <div class="care-card">
+                            <div class="care-icon"><i class="fas fa-utensils" aria-hidden="true"></i></div>
+                            <h4>Swallowing therapy</h4>
+                            <p>Therapy for adults with swallowing difficulties, practised in a transition care and
+                                rehabilitation setting.</p>
+                        </div>
+                        <div class="care-card">
+                            <div class="care-icon"><i class="fas fa-comments" aria-hidden="true"></i></div>
+                            <h4>Speech therapy</h4>
+                            <p>Speech rehabilitation for adults, with assessment experience in aphasia, apraxia and
+                                communication after stroke.</p>
+                        </div>
+                        <div class="care-card">
+                            <div class="care-icon"><i class="fas fa-ear-listen" aria-hidden="true"></i></div>
+                            <h4>Hearing therapy</h4>
+                            <p>Hearing therapy for adults, backed by training in audiometry and hearing aid trials,
+                                programming and fitting.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="care-panel" role="tabpanel" id="care-panel-children" aria-labelledby="care-tab-children"
+                    tabindex="0">
+                    <h3 class="care-panel-title">For children</h3>
+                    <div class="care-grid">
+                        <div class="care-card">
+                            <div class="care-icon"><i class="fas fa-comment-dots" aria-hidden="true"></i></div>
+                            <h4>Speech therapy</h4>
+                            <p>One-to-one therapy for speech delay, articulation and pronunciation.</p>
+                        </div>
+                        <div class="care-card">
+                            <div class="care-icon"><i class="fas fa-face-smile" aria-hidden="true"></i></div>
+                            <h4>Oral Placement Therapy (OPT)</h4>
+                            <p>Oral motor work for chewing, biting and blowing, using oral motor tools, swabs and
+                                jaw grading blocks.</p>
+                        </div>
+                        <div class="care-card">
+                            <div class="care-icon"><i class="fas fa-ear-listen" aria-hidden="true"></i></div>
+                            <h4>Hearing therapy</h4>
+                            <p>Hearing therapy for children, with experience in infant hearing screening.</p>
+                        </div>
+                        <div class="care-card">
+                            <div class="care-icon"><i class="fas fa-puzzle-piece" aria-hidden="true"></i></div>
+                            <h4>Autism support and IEPs</h4>
+                            <p>Individualized Education Plans with clear quarterly goals, plus parent counselling and
+                                home programs.</p>
                         </div>
                     </div>
                 </div>
@@ -113,141 +201,330 @@
         <section id="experience" class="section experience">
             <div class="container">
                 <h2 class="section-title fade-in">Professional Experience</h2>
+
+                <div class="xp-controls fade-in-up">
+                    <div class="xp-filters" role="group" aria-label="Filter experience by focus area">
+                        <button type="button" class="xp-chip" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="xp-chip" data-filter="adults" aria-pressed="false">Adults</button>
+                        <button type="button" class="xp-chip" data-filter="children"
+                            aria-pressed="false">Children</button>
+                        <button type="button" class="xp-chip" data-filter="speech" aria-pressed="false">Speech</button>
+                        <button type="button" class="xp-chip" data-filter="swallowing"
+                            aria-pressed="false">Swallowing</button>
+                        <button type="button" class="xp-chip" data-filter="hearing"
+                            aria-pressed="false">Hearing</button>
+                        <button type="button" class="xp-chip" data-filter="opt" aria-pressed="false">OPT</button>
+                    </div>
+                    <div class="xp-meta">
+                        <span class="xp-status" id="xpStatus" role="status" aria-live="polite"></span>
+                        <button type="button" class="xp-expand-all" id="xpExpandAll">Expand all</button>
+                    </div>
+                </div>
+
                 <div class="timeline">
 
-                    <!-- Current Role -->
-                    <div class="timeline-item fade-in-up">
-                        <div class="timeline-marker"></div>
+                    <!-- Current Role: Listening Ears -->
+                    <article class="timeline-item xp-item fade-in-up" data-open
+                        data-tags="adults children hearing speech opt">
+                        <div class="timeline-marker timeline-marker-current"></div>
                         <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 class="role">Speech-Language Pathologist</h3>
-                                <span class="company">Akshadhaa Foundation</span>
-                                <span class="date">April 2023 – Present</span>
-                            </div>
-                            <div class="timeline-body">
-                                <p>Leading speech therapy initiatives for children with diverse needs.</p>
-                                <ul class="experience-list">
-                                    <li><strong>Therapy Cycle & IEPs:</strong> Manage the academic year (May-April) with
-                                        a structured quarterly cycle:
-                                        <ul
-                                            style="margin-top: 5px; margin-bottom: 5px; list-style-type: circle; padding-left: 20px;">
-                                            <li><strong>Month 1:</strong> Conduct IEP meetings and set 3-4 targeted
-                                                goals based on current capabilities.</li>
-                                            <li><strong>Month 2 (Demo Sessions):</strong> Parents observe sessions to
-                                                understand techniques. I demonstrate interventions and guide parents to
-                                                replicate them at home (e.g., using a structured "corner table" setup
-                                                instead of allowing roaming).</li>
-                                            <li><strong>Month 3:</strong> Finalize progress reports and update goals for
-                                                the next quarter.</li>
+                            <h3 class="xp-heading">
+                                <button type="button" class="xp-toggle" id="xp-btn-listening-ears"
+                                    aria-expanded="true" aria-controls="xp-panel-listening-ears">
+                                    <span class="xp-summary">
+                                        <span class="xp-role">Speech-Language Pathologist</span>
+                                        <span class="xp-company">Listening Ears</span>
+                                        <span class="xp-date">November 2026 – Present</span>
+                                    </span>
+                                    <span class="xp-badge xp-badge-current">Current</span>
+                                    <i class="fas fa-chevron-down xp-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+                            <div class="xp-panel" id="xp-panel-listening-ears" role="region"
+                                aria-labelledby="xp-btn-listening-ears">
+                                <div class="xp-panel-inner">
+                                    <div class="timeline-body">
+                                        <p>Providing Oral Placement Therapy (OPT), hearing therapy and speech therapy.
+                                        </p>
+                                        <ul class="experience-list">
+                                            <li><strong>Adults:</strong> Hearing therapy.</li>
+                                            <li><strong>Children:</strong> OPT, hearing therapy and speech therapy.
+                                            </li>
                                         </ul>
-                                    </li>
-                                    <li><strong>Clinical Assessment:</strong> Conduct detailed initial assessments
-                                        checking oral motor skills (lateralization, protrusion, elevation), vegetative
-                                        skills (chewing, biting, blowing), and sensory issues (texture sensitivity).
-                                    </li>
-                                    <li><strong>Intervention Tools:</strong> Utilize <strong>Oral Motor Tools</strong>
-                                        in every session. Use <strong>Oral Swabs</strong> to reduce sensory sensitivity
-                                        and <strong>Jaw Grading/Biting Blocks</strong> for biting and chewing
-                                        rehabilitation.</li>
-                                    <li><strong>Parent Counseling:</strong> Provide home programs and behavioral
-                                        strategies, such as advising parents on creating strict, structured environments
-                                        to improve child compliance and understanding.</li>
-                                    <li><strong>Collaboration:</strong> Participate in monthly team meetings to discuss
-                                        emotional or parental issues and coordinate holistic care.</li>
-                                </ul>
+                                    </div>
+                                    <ul class="xp-tags" aria-label="Focus areas">
+                                        <li>Adults</li>
+                                        <li>Children</li>
+                                        <li>Hearing</li>
+                                        <li>Speech</li>
+                                        <li>OPT</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Internship: Akshara -->
-                    <div class="timeline-item fade-in-up">
+                    <!-- HEJJE -->
+                    <article class="timeline-item xp-item fade-in-up"
+                        data-tags="adults children swallowing speech opt">
                         <div class="timeline-marker"></div>
                         <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 class="role">Intern</h3>
-                                <span class="company">Akshadhaa Foundation</span>
-                                <span class="date">Jan 2023 – Feb 2023</span>
-                            </div>
-                            <div class="timeline-body">
-                                <ul class="experience-list">
-                                    <li>Conducted student observations and formulated independent observation reports.
-                                    </li>
-                                    <li>Delivered trial sessions under supervision, incorporating feedback to refine
-                                        therapy techniques.</li>
-                                    <li>Developed and executed IEPs with 2-3 specific goals and submitted detailed
-                                        improvement reports.</li>
-                                </ul>
+                            <h3 class="xp-heading">
+                                <button type="button" class="xp-toggle" id="xp-btn-hejje" aria-expanded="true"
+                                    aria-controls="xp-panel-hejje">
+                                    <span class="xp-summary">
+                                        <span class="xp-role">Speech-Language Pathologist</span>
+                                        <span class="xp-company">HEJJE</span>
+                                        <span class="xp-date">June 2026 – October 2026</span>
+                                    </span>
+                                    <i class="fas fa-chevron-down xp-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+                            <div class="xp-panel" id="xp-panel-hejje" role="region" aria-labelledby="xp-btn-hejje">
+                                <div class="xp-panel-inner">
+                                    <div class="timeline-body">
+                                        <p>HEJJE is a transition care and rehabilitation centre in Bengaluru (a unit
+                                            of M S Ramaiah Health Pvt Ltd).</p>
+                                        <ul class="experience-list">
+                                            <li><strong>Adults:</strong> Swallowing therapy and speech therapy.</li>
+                                            <li><strong>Children:</strong> Oral Placement Therapy (OPT) and speech
+                                                therapy.</li>
+                                        </ul>
+                                    </div>
+                                    <ul class="xp-tags" aria-label="Focus areas">
+                                        <li>Adults</li>
+                                        <li>Children</li>
+                                        <li>Swallowing</li>
+                                        <li>Speech</li>
+                                        <li>OPT</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </article>
+
+                    <!-- Akshadhaa Foundation -->
+                    <article class="timeline-item xp-item fade-in-up" data-tags="children speech opt">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3 class="xp-heading">
+                                <button type="button" class="xp-toggle" id="xp-btn-akshadhaa" aria-expanded="true"
+                                    aria-controls="xp-panel-akshadhaa">
+                                    <span class="xp-summary">
+                                        <span class="xp-role">Speech-Language Pathologist</span>
+                                        <span class="xp-company">Akshadhaa Foundation</span>
+                                        <span class="xp-date">April 2023 – April 2026</span>
+                                    </span>
+                                    <i class="fas fa-chevron-down xp-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+                            <div class="xp-panel" id="xp-panel-akshadhaa" role="region"
+                                aria-labelledby="xp-btn-akshadhaa">
+                                <div class="xp-panel-inner">
+                                    <div class="timeline-body">
+                                        <p>Led speech therapy initiatives for children with diverse needs.</p>
+                                        <ul class="experience-list">
+                                            <li><strong>Therapy Cycle & IEPs:</strong> Managed the academic year
+                                                (May-April) with a structured quarterly cycle:
+                                                <ul class="experience-sublist">
+                                                    <li><strong>Month 1:</strong> Conducted IEP meetings and set 3-4
+                                                        targeted goals based on current capabilities.</li>
+                                                    <li><strong>Month 2 (Demo Sessions):</strong> Parents observed
+                                                        sessions to understand techniques. Demonstrated interventions
+                                                        and guided parents to replicate them at home (e.g., using a
+                                                        structured "corner table" setup instead of allowing roaming).
+                                                    </li>
+                                                    <li><strong>Month 3:</strong> Finalized progress reports and
+                                                        updated goals for the next quarter.</li>
+                                                </ul>
+                                            </li>
+                                            <li><strong>Clinical Assessment:</strong> Conducted detailed initial
+                                                assessments checking oral motor skills (lateralization, protrusion,
+                                                elevation), vegetative skills (chewing, biting, blowing), and sensory
+                                                issues (texture sensitivity).
+                                            </li>
+                                            <li><strong>Intervention Tools:</strong> Utilized <strong>Oral Motor
+                                                    Tools</strong> in every session. Used <strong>Oral Swabs</strong>
+                                                to reduce sensory sensitivity and <strong>Jaw Grading/Biting
+                                                    Blocks</strong> for biting and chewing rehabilitation.</li>
+                                            <li><strong>Parent Counseling:</strong> Provided home programs and
+                                                behavioral strategies, such as advising parents on creating strict,
+                                                structured environments to improve child compliance and understanding.
+                                            </li>
+                                            <li><strong>Collaboration:</strong> Participated in monthly team meetings
+                                                to discuss emotional or parental issues and coordinate holistic care.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <ul class="xp-tags" aria-label="Focus areas">
+                                        <li>Children</li>
+                                        <li>Speech</li>
+                                        <li>OPT</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Internship: Akshadhaa -->
+                    <article class="timeline-item xp-item fade-in-up" data-tags="children speech">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3 class="xp-heading">
+                                <button type="button" class="xp-toggle" id="xp-btn-akshadhaa-intern"
+                                    aria-expanded="true" aria-controls="xp-panel-akshadhaa-intern">
+                                    <span class="xp-summary">
+                                        <span class="xp-role">Intern</span>
+                                        <span class="xp-company">Akshadhaa Foundation</span>
+                                        <span class="xp-date">Jan 2023 – Feb 2023</span>
+                                    </span>
+                                    <span class="xp-badge">Internship</span>
+                                    <i class="fas fa-chevron-down xp-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+                            <div class="xp-panel" id="xp-panel-akshadhaa-intern" role="region"
+                                aria-labelledby="xp-btn-akshadhaa-intern">
+                                <div class="xp-panel-inner">
+                                    <div class="timeline-body">
+                                        <ul class="experience-list">
+                                            <li>Conducted student observations and formulated independent observation
+                                                reports.
+                                            </li>
+                                            <li>Delivered trial sessions under supervision, incorporating feedback to
+                                                refine therapy techniques.</li>
+                                            <li>Developed and executed IEPs with 2-3 specific goals and submitted
+                                                detailed improvement reports.</li>
+                                        </ul>
+                                    </div>
+                                    <ul class="xp-tags" aria-label="Focus areas">
+                                        <li>Children</li>
+                                        <li>Speech</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
 
                     <!-- Internship: Dr. S.R. Chandrashekhar -->
-                    <div class="timeline-item fade-in-up">
+                    <article class="timeline-item xp-item fade-in-up" data-tags="adults children hearing speech">
                         <div class="timeline-marker"></div>
                         <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 class="role">Intern</h3>
-                                <span class="company">Dr. S.R. Chandrashekhar Institute of Speech and Hearing</span>
-                                <span class="date">Nov 2022 – Dec 2022</span>
-                            </div>
-                            <div class="timeline-body">
-                                <ul class="experience-list">
-                                    <li><strong>Audiology:</strong> Conducted hearing trials, programming, audiometry
-                                        checks, and fitting of hearing aids. Managed cochlear implant checks and
-                                        geriatric assessments. <strong>Weekly Infant Screening:</strong> Visited
-                                        different hospitals weekly to conduct infant hearing screenings using
-                                        specialized hearing tools.</li>
-                                    <li><strong>Diagnostics:</strong> Assessed patients for conditions like Apraxia,
-                                        Stroke, and Aphasia.</li>
-                                    <li><strong>Documentation:</strong> Completed specialized diagnostic forms and
-                                        prepared detailed observation reports on receptive and expressive language
-                                        skills.</li>
-                                </ul>
+                            <h3 class="xp-heading">
+                                <button type="button" class="xp-toggle" id="xp-btn-src" aria-expanded="true"
+                                    aria-controls="xp-panel-src">
+                                    <span class="xp-summary">
+                                        <span class="xp-role">Intern</span>
+                                        <span class="xp-company">Dr. S.R. Chandrashekhar Institute of Speech and
+                                            Hearing</span>
+                                        <span class="xp-date">Nov 2022 – Dec 2022</span>
+                                    </span>
+                                    <span class="xp-badge">Internship</span>
+                                    <i class="fas fa-chevron-down xp-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+                            <div class="xp-panel" id="xp-panel-src" role="region" aria-labelledby="xp-btn-src">
+                                <div class="xp-panel-inner">
+                                    <div class="timeline-body">
+                                        <ul class="experience-list">
+                                            <li><strong>Audiology:</strong> Conducted hearing trials, programming,
+                                                audiometry checks, and fitting of hearing aids. Managed cochlear
+                                                implant checks and geriatric assessments. <strong>Weekly Infant
+                                                    Screening:</strong> Visited different hospitals weekly to conduct
+                                                infant hearing screenings using specialized hearing tools.</li>
+                                            <li><strong>Diagnostics:</strong> Assessed patients for conditions like
+                                                Apraxia, Stroke, and Aphasia.</li>
+                                            <li><strong>Documentation:</strong> Completed specialized diagnostic forms
+                                                and prepared detailed observation reports on receptive and expressive
+                                                language skills.</li>
+                                        </ul>
+                                    </div>
+                                    <ul class="xp-tags" aria-label="Focus areas">
+                                        <li>Adults</li>
+                                        <li>Children</li>
+                                        <li>Hearing</li>
+                                        <li>Speech</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- Internship: Spastic Society -->
-                    <div class="timeline-item fade-in-up">
+                    <article class="timeline-item xp-item fade-in-up" data-tags="children speech">
                         <div class="timeline-marker"></div>
                         <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 class="role">Intern</h3>
-                                <span class="company">Spastic Society of Karnataka</span>
-                                <span class="date">Sept 2022 – Oct 2022</span>
-                            </div>
-                            <div class="timeline-body">
-                                <ul class="experience-list">
-                                    <li>Managed patient appointments and conducted initial assessments followed by a
-                                        1-week observation period.</li>
-                                    <li>Facilitated referrals to OT, Speech, or Rainbow Center departments.</li>
-                                    <li>Conducted 1:1 therapy sessions for speech delay, articulation issues, and
-                                        pronunciation correction.</li>
-                                </ul>
+                            <h3 class="xp-heading">
+                                <button type="button" class="xp-toggle" id="xp-btn-spastic" aria-expanded="true"
+                                    aria-controls="xp-panel-spastic">
+                                    <span class="xp-summary">
+                                        <span class="xp-role">Intern</span>
+                                        <span class="xp-company">Spastic Society of Karnataka</span>
+                                        <span class="xp-date">Sept 2022 – Oct 2022</span>
+                                    </span>
+                                    <span class="xp-badge">Internship</span>
+                                    <i class="fas fa-chevron-down xp-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+                            <div class="xp-panel" id="xp-panel-spastic" role="region"
+                                aria-labelledby="xp-btn-spastic">
+                                <div class="xp-panel-inner">
+                                    <div class="timeline-body">
+                                        <ul class="experience-list">
+                                            <li>Managed patient appointments and conducted initial assessments
+                                                followed by a 1-week observation period.</li>
+                                            <li>Facilitated referrals to OT, Speech, or Rainbow Center departments.
+                                            </li>
+                                            <li>Conducted 1:1 therapy sessions for speech delay, articulation issues,
+                                                and pronunciation correction.</li>
+                                        </ul>
+                                    </div>
+                                    <ul class="xp-tags" aria-label="Focus areas">
+                                        <li>Children</li>
+                                        <li>Speech</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
                     <!-- Internship: Bubbles -->
-                    <div class="timeline-item fade-in-up">
+                    <article class="timeline-item xp-item fade-in-up" data-tags="children speech">
                         <div class="timeline-marker"></div>
                         <div class="timeline-content">
-                            <div class="timeline-header">
-                                <h3 class="role">Intern</h3>
-                                <span class="company">Bubbles Centre for Autism</span>
-                                <span class="date">June 2022 – July 2022</span>
-                            </div>
-                            <div class="timeline-body">
-                                <ul class="experience-list">
-                                    <li>Led group and individual sessions for children with Autism Spectrum Disorder
-                                        (ASD), speech delays, and behavioral issues.</li>
-                                    <li>Conducted sports and warm-up activities as part of holistic therapy sessions.
-                                    </li>
-                                </ul>
+                            <h3 class="xp-heading">
+                                <button type="button" class="xp-toggle" id="xp-btn-bubbles" aria-expanded="true"
+                                    aria-controls="xp-panel-bubbles">
+                                    <span class="xp-summary">
+                                        <span class="xp-role">Intern</span>
+                                        <span class="xp-company">Bubbles Centre for Autism</span>
+                                        <span class="xp-date">June 2022 – July 2022</span>
+                                    </span>
+                                    <span class="xp-badge">Internship</span>
+                                    <i class="fas fa-chevron-down xp-chevron" aria-hidden="true"></i>
+                                </button>
+                            </h3>
+                            <div class="xp-panel" id="xp-panel-bubbles" role="region"
+                                aria-labelledby="xp-btn-bubbles">
+                                <div class="xp-panel-inner">
+                                    <div class="timeline-body">
+                                        <ul class="experience-list">
+                                            <li>Led group and individual sessions for children with Autism Spectrum
+                                                Disorder (ASD), speech delays, and behavioral issues.</li>
+                                            <li>Conducted sports and warm-up activities as part of holistic therapy
+                                                sessions.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <ul class="xp-tags" aria-label="Focus areas">
+                                        <li>Children</li>
+                                        <li>Speech</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
+                    <p class="xp-empty" id="xpEmpty" hidden>No roles match this filter.</p>
                 </div>
             </div>
         </section>
@@ -482,7 +759,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 Payal Rani. All rights reserved.</p>
+            <p>&copy; 2026 Payal Rani. All rights reserved.</p>
         </div>
     </footer>
 
@@ -520,6 +797,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="interactive.js"></script>
 </body>
 
 </html>

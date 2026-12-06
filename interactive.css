@@ -1,0 +1,608 @@
+/* Interactive layer: scroll progress, active nav, areas of care tabs,
+   expandable experience timeline. Loaded after style.css. */
+
+:root {
+    /* Darker teal for text on white: the base teal is too light for body-size text. */
+    --primary-text: #1b6f66;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Without JS nothing adds .visible, so fade-in content must start visible. */
+html:not(.js) .fade-in-up {
+    opacity: 1;
+    transform: none;
+}
+
+/* Focus visibility for every interactive control: a solid outline, which
+   component box-shadows cannot override, readable on light and dark sections. */
+a:focus-visible,
+button:focus-visible,
+[role="tabpanel"]:focus-visible {
+    outline: 3px solid var(--primary-text);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.contact-info a:focus-visible,
+.footer a:focus-visible {
+    outline-color: var(--accent-color);
+}
+
+.btn:focus-visible,
+.xp-chip:focus-visible,
+.care-tab:focus-visible {
+    border-radius: 50px;
+}
+
+/* Scroll progress */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: 1100;
+    pointer-events: none;
+}
+
+/* Active nav link */
+.nav-link.active {
+    color: var(--primary-text);
+}
+
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Hero: current role chip */
+.hero-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 10px 18px;
+    background-color: var(--white);
+    border: 1px solid rgba(42, 157, 143, 0.25);
+    border-radius: 50px;
+    box-shadow: var(--shadow);
+    font-size: 0.95rem;
+    color: var(--secondary-color);
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.hero-current:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.hero-current strong {
+    color: var(--primary-text);
+}
+
+.pulse-dot {
+    position: relative;
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+}
+
+.pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(2.8);
+        opacity: 0;
+    }
+}
+
+/* About stats */
+.about-stats {
+    flex-wrap: wrap;
+}
+
+.stat-number {
+    font-variant-numeric: tabular-nums;
+    color: var(--primary-text);
+}
+
+/* Section lead */
+.section-lead {
+    max-width: 620px;
+    margin: -30px auto 40px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+/* Areas of care */
+.care {
+    background-color: var(--white);
+}
+
+.care-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto 40px;
+    padding: 6px;
+    background-color: #eef7f5;
+    border-radius: 50px;
+}
+
+/* Without JS both panels are shown, so the tabs would do nothing. */
+html:not(.js) .care-tabs {
+    display: none;
+}
+
+.care-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 50px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.care-tab:hover {
+    background-color: rgba(42, 157, 143, 0.12);
+}
+
+.care-tab[aria-selected="true"] {
+    background-color: var(--primary-text);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(27, 111, 102, 0.3);
+}
+
+.care-panel-title {
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* With JS the tab label already names the panel. */
+.js .care-panel-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.care-panel+.care-panel {
+    margin-top: 40px;
+}
+
+.js .care-panel+.care-panel {
+    margin-top: 0;
+}
+
+.care-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+}
+
+.care-card {
+    padding: 28px;
+    background-color: var(--bg-color);
+    border: 1px solid #e6eeec;
+    border-radius: var(--border-radius);
+    transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s ease;
+}
+
+.care-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(42, 157, 143, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.care-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background-color: rgba(42, 157, 143, 0.12);
+    color: var(--primary-text);
+    font-size: 1.3rem;
+}
+
+.care-card h4 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.care-card p {
+    color: var(--text-light);
+    font-size: 0.97rem;
+}
+
+.js .care-panel.is-entering .care-card {
+    /* "backwards", not "both": a held end state would block the hover lift. */
+    animation: care-in 0.4s var(--ease-out) backwards;
+}
+
+.js .care-panel.is-entering .care-card:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.js .care-panel.is-entering .care-card:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.js .care-panel.is-entering .care-card:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+@keyframes care-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Experience controls */
+.xp-controls {
+    max-width: 800px;
+    margin: 0 auto 36px;
+}
+
+/* Filters and expand-all only work with JS. */
+html:not(.js) .xp-controls {
+    display: none;
+}
+
+.xp-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.xp-chip {
+    min-height: 44px;
+    padding: 8px 20px;
+    border: 1px solid #cfdcd9;
+    border-radius: 50px;
+    background-color: var(--white);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--secondary-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.xp-chip:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-text);
+}
+
+.xp-chip:active {
+    transform: scale(0.96);
+}
+
+.xp-chip[aria-pressed="true"] {
+    background-color: var(--primary-text);
+    border-color: var(--primary-text);
+    color: var(--white);
+}
+
+.xp-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.xp-expand-all {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-text);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.xp-expand-all:hover {
+    color: var(--secondary-color);
+}
+
+/* Experience cards */
+.xp-item[hidden] {
+    display: none;
+}
+
+.xp-item .timeline-content {
+    padding: 0;
+    overflow: hidden;
+}
+
+.xp-item.is-open .timeline-content {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.xp-heading {
+    margin: 0;
+    font-size: inherit;
+}
+
+.xp-toggle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 24px 28px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+}
+
+html:not(.js) .xp-toggle {
+    cursor: default;
+}
+
+.xp-toggle:focus-visible {
+    /* The card clips overflow, so draw the outline inside the button. */
+    outline-offset: -3px;
+    border-radius: var(--border-radius);
+}
+
+.xp-summary {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.xp-role {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.xp-company {
+    font-weight: 600;
+    color: var(--primary-text);
+}
+
+.xp-date {
+    margin-top: 4px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-light);
+}
+
+.xp-badge {
+    flex: none;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background-color: #eef1f2;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #4a5a61;
+}
+
+.xp-badge-current {
+    background-color: rgba(42, 157, 143, 0.14);
+    color: var(--primary-text);
+}
+
+.xp-chevron {
+    flex: none;
+    color: var(--primary-text);
+    transition: transform 0.3s var(--ease-out);
+}
+
+html:not(.js) .xp-chevron {
+    display: none;
+}
+
+.xp-item.is-open .xp-chevron {
+    transform: rotate(180deg);
+}
+
+/* Panel: open by default so the page reads fully without JS. */
+.xp-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+}
+
+.xp-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 28px;
+}
+
+.xp-panel-inner>.timeline-body {
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.xp-panel-inner>.xp-tags {
+    padding-bottom: 26px;
+}
+
+.js .xp-panel {
+    transition: grid-template-rows 0.35s var(--ease-out);
+}
+
+.js .xp-item:not(.is-open) .xp-panel {
+    grid-template-rows: 0fr;
+}
+
+.js .xp-item:not(.is-open) .xp-panel-inner {
+    visibility: hidden;
+    transition: visibility 0s 0.35s;
+}
+
+.timeline-body>p {
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.experience-sublist {
+    margin: 6px 0;
+    padding-left: 20px;
+    list-style-type: circle;
+}
+
+.xp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.xp-tags li {
+    padding: 4px 12px;
+    border-radius: 50px;
+    background-color: #eef7f5;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--primary-text);
+}
+
+.timeline-marker-current {
+    background-color: var(--primary-color);
+    box-shadow: 0 0 0 6px rgba(42, 157, 143, 0.18);
+}
+
+.xp-empty {
+    padding-left: 60px;
+    color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+
+    /* style.css slides the whole .nav off-screen, which takes the menu button
+       with it. Keep .nav in the header and slide only the link list. */
+    .nav,
+    .nav.active {
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .nav-list {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(80vw, 320px);
+        height: 100vh;
+        padding: 90px 40px;
+        background-color: var(--white);
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.3s var(--ease-out), visibility 0s 0.3s;
+    }
+
+    .nav.active .nav-list {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.3s var(--ease-out);
+    }
+
+    .mobile-menu-btn {
+        position: relative;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .xp-toggle {
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    .xp-panel-inner {
+        padding: 0 20px;
+    }
+
+    .xp-meta {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .care-tab {
+        padding: 10px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pulse-dot::after,
+    .blob-shape,
+    .js .care-panel.is-entering .care-card {
+        animation: none;
+    }
+
+    .js .xp-panel,
+    .xp-chevron,
+    .care-card,
+    .hero-current,
+    .fade-in-up {
+        transition: none;
+    }
+
+    .fade-in-up {
+        opacity: 1;
+        transform: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
