@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const childAge = document.getElementById('childAge').value;
             const message = document.getElementById('reviewMessage').value;
             const mediaLink = document.getElementById('mediaLink').value;
-            const email = "payal.akshadhaafoundation@gmail.com";
+            const email = "payal54rani@gmail.com";
 
             let subject = `New ${currentReviewType.toUpperCase()} Review from ${name}`;
             let body = `Name: ${name}\n`;
@@ -439,7 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = document.getElementById('name').value;
             const emailInput = document.getElementById('email').value;
             const message = document.getElementById('message').value;
-            const targetEmail = "payal.akshadhaafoundation@gmail.com";
+            const targetEmail = "payal54rani@gmail.com";
 
             const subject = `New Contact Message from ${name}`;
             const emailHtml = `

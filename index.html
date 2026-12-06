@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
         rel="stylesheet">
 
     <!-- Marks JS as available before first paint, so interactive.css can
@@ -22,6 +22,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="interactive.css">
+    <link rel="stylesheet" href="theme.css">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -31,14 +32,14 @@
     <div class="scroll-progress" aria-hidden="true"></div>
     <header class="header">
         <div class="container header-container">
-            <a href="#" class="logo">Payal Rani<span>.</span></a>
+            <a href="#" class="logo"><span class="logo-mark" aria-hidden="true"><i class="fas fa-plus"></i></span>Payal Rani</a>
             <nav class="nav">
                 <ul class="nav-list">
                     <li><a href="#about" class="nav-link">About</a></li>
                     <li><a href="#care" class="nav-link">Care</a></li>
                     <li><a href="#experience" class="nav-link">Experience</a></li>
                     <li><a href="#education" class="nav-link">Education</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#contact" class="nav-link nav-cta">Get in Touch</a></li>
                 </ul>
                 <button class="mobile-menu-btn" aria-label="Toggle menu">
                     <i class="fas fa-bars"></i>
@@ -52,7 +53,7 @@
         <section id="hero" class="hero">
             <div class="container hero-container">
                 <div class="hero-content fade-in-up">
-                    <span class="hero-subtitle">Speech-Language Pathologist</span>
+                    <span class="hero-subtitle"><i class="fas fa-stethoscope" aria-hidden="true"></i>Speech-Language Pathologist</span>
                     <h1 class="hero-title">Helping others find their <span class="highlight">voice</span>.</h1>
                     <p class="hero-description">
                         Speech, swallowing and hearing therapy for adults and children. From pediatric speech
@@ -68,12 +69,56 @@
                     </a>
                 </div>
                 <div class="hero-visual fade-in-up delay-200">
-                    <div class="blob-shape"></div>
-                    <!-- Placeholder for profile image if user provides one later -->
-                    <div class="profile-placeholder">
-                        <i class="fas fa-user-doctor"></i>
+                    <!-- Decorative portrait panel; swap for a profile photo when one is available -->
+                    <div class="hero-portrait" aria-hidden="true">
+                        <span class="hero-ring"></span>
+                        <span class="hero-ring"></span>
+                        <span class="hero-ring"></span>
+                        <span class="hero-monogram"><i class="fas fa-user-doctor"></i></span>
+                        <svg class="hero-ecg" viewBox="0 0 300 56" preserveAspectRatio="none">
+                            <path d="M0 28 H96 L108 28 L118 8 L132 50 L146 3 L158 28 H196 L206 19 L216 28 H300" />
+                        </svg>
+                    </div>
+                    <div class="hero-cross" aria-hidden="true"><i class="fas fa-plus"></i></div>
+                    <div class="hero-float hero-float-a">
+                        <i class="fas fa-stethoscope" aria-hidden="true"></i>
+                        <div>
+                            <strong>Speech · Swallowing · Hearing</strong>
+                            <span>Therapy areas</span>
+                        </div>
+                    </div>
+                    <div class="hero-float hero-float-b">
+                        <i class="fas fa-hand-holding-medical" aria-hidden="true"></i>
+                        <div>
+                            <strong>Adults and children</strong>
+                            <span>Who I work with</span>
+                        </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Clinical approach strip -->
+        <section class="approach" aria-label="Clinical approach">
+            <div class="container">
+                <ol class="approach-list fade-in-up">
+                    <li>
+                        <span class="approach-icon"><i class="fas fa-notes-medical" aria-hidden="true"></i></span>
+                        <div><strong>Assess</strong><span>Detailed clinical assessment</span></div>
+                    </li>
+                    <li>
+                        <span class="approach-icon"><i class="fas fa-file-medical" aria-hidden="true"></i></span>
+                        <div><strong>Plan</strong><span>Individual therapy goals</span></div>
+                    </li>
+                    <li>
+                        <span class="approach-icon"><i class="fas fa-stethoscope" aria-hidden="true"></i></span>
+                        <div><strong>Treat</strong><span>One-to-one therapy sessions</span></div>
+                    </li>
+                    <li>
+                        <span class="approach-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+                        <div><strong>Review</strong><span>Progress reports and next goals</span></div>
+                    </li>
+                </ol>
             </div>
         </section>
 
@@ -82,9 +127,26 @@
             <div class="container">
                 <div class="about-wrapper fade-in-up">
                     <div class="about-image">
-                        <!-- Placeholder for Payal's image -->
-                        <div class="image-placeholder">
-                            <i class="fas fa-user-md"></i>
+                        <div class="glance-card">
+                            <h3 class="glance-title">At a glance</h3>
+                            <ul class="glance-list">
+                                <li>
+                                    <i class="fas fa-location-dot" aria-hidden="true"></i>
+                                    <div><span>Based in</span><strong>Bengaluru, India</strong></div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                                    <div><span>Qualification</span><strong>BASLP</strong></div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-hospital-user" aria-hidden="true"></i>
+                                    <div><span>Currently at</span><strong>Listening Ears</strong></div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-people-group" aria-hidden="true"></i>
+                                    <div><span>Works with</span><strong>Adults and children</strong></div>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                     <div class="about-content">
@@ -106,7 +168,7 @@
                         </p>
                         <div class="about-stats">
                             <div class="stat-item">
-                                <span class="stat-number" data-count="3" data-suffix="+">3+</span>
+                                <span class="stat-number" data-count="4" data-suffix="+">4+</span>
                                 <span class="stat-label">Years of Clinical Practice</span>
                             </div>
                             <div class="stat-item">
@@ -726,12 +788,12 @@
                             <div class="contact-item">
                                 <i class="fas fa-envelope"></i>
                                 <a
-                                    href="mailto:payal.akshadhaafoundation@gmail.com">payal.akshadhaafoundation@gmail.com</a>
+                                    href="mailto:payal54rani@gmail.com">payal54rani@gmail.com</a>
                             </div>
                         </div>
                         <div class="social-links">
                             <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="mailto:payal.akshadhaafoundation@gmail.com" aria-label="Email"><i
+                            <a href="mailto:payal54rani@gmail.com" aria-label="Email"><i
                                     class="fas fa-envelope"></i></a>
                         </div>
                     </div>

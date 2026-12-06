@@ -183,7 +183,7 @@ async function handleEmail(request, env, corsHeaders) {
             },
             body: JSON.stringify({
                 from: 'onboarding@resend.dev', // Use this until you verify a domain
-                //to: to || 'payal.akshadhaafoundation@gmail.com', // Default to owner
+                //to: to || 'payal54rani@gmail.com', // Default to owner
                 to: to || 'suvamsingh55@gmail.com', // Default to resend owner
                 subject: subject,
                 html: html
