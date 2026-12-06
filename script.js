@@ -116,6 +116,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // CLOUDFLARE WORKER URL (Update this after deploying your worker)
     const WORKER_URL = "https://shiny-queen-f1fa.suvamsingh55.workers.dev";
 
+    // Inbox the worker is asked to deliver form submissions to. Visitors never
+    // see this: the page and the mail-app fallback use the public address.
+    const DELIVERY_EMAIL = "payal.akshadhaafoundation@gmail.com";
+
     let mediaRecorder;
     let audioChunks = [];
     let videoChunks = [];
@@ -314,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    to: email,
+                    to: DELIVERY_EMAIL,
                     subject: subject,
                     html: emailHtml
                 })
@@ -460,7 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    to: targetEmail,
+                    to: DELIVERY_EMAIL,
                     subject: subject,
                     html: emailHtml
                 })
